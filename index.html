@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudHost Yemen - منصة استضافة مواقع سحابية ونشر تلقائي." />
+  <title>CloudHost Yemen | سحابة هوست</title>
+  <style>
+    :root{
+      --navy:#081a35;--navy2:#102b50;--blue:#1677e8;--cyan:#28c6df;
+      --ink:#172b45;--muted:#667891;--bg:#f4f8fc;--white:#fff;
+      --line:#e4edf6;--green:#18a879;--shadow:0 16px 45px rgba(13,48,88,.10);
+      --radius:20px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+    a{text-decoration:none;color:inherit}
+    button,input,select{font:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    .navbar{position:sticky;top:0;z-index:50;background:rgba(8,26,53,.96);backdrop-filter:blur(12px);color:white;border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap}
+    .brand-mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));font-size:22px;box-shadow:0 7px 20px #1677e855}
+    .brand small{display:block;font-size:10px;color:#a8c3e1;font-weight:500;line-height:1.2}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#d7e5f5;font-size:13px}
+    .nav-links a:hover{color:var(--cyan)}
+    .nav-cta,.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;transition:.2s}
+    .nav-cta,.btn-primary{color:white;background:linear-gradient(135deg,var(--blue),#0d9fd2);box-shadow:0 8px 20px #1677e833}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .menu-btn{display:none;background:transparent;color:white;border:0;font-size:25px;cursor:pointer}
+    .hero{background:radial-gradient(circle at 12% 15%,#1a6bb455,transparent 28%),linear-gradient(130deg,#081a35,#0d3159 70%,#075b79);color:white;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff13;border-radius:50%;left:-130px;bottom:-240px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+    .hero-grid{min-height:530px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:65px 0;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid #ffffff25;color:#aeeeff;padding:6px 13px;border-radius:30px;font-size:12px;margin-bottom:18px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#35e2ae;box-shadow:0 0 10px #35e2ae}
+    h1{font-size:clamp(32px,4.5vw,52px);line-height:1.35;margin-bottom:17px;letter-spacing:-1px}
+    .gradient-text{background:linear-gradient(90deg,#52e3ef,#7bb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:#c5d8ed;font-size:16px;max-width:590px;margin-bottom:27px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-outline{background:#ffffff12;border:1px solid #ffffff50;color:white}
+    .hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#c3d8ed;font-size:12px}
+    .hero-points span:before{content:"✓";color:#45dfb4;margin-left:7px;font-weight:bold}
+    .cloud-visual{min-height:330px;display:grid;place-items:center;position:relative}
+    .cloud-card{width:min(100%,390px);padding:24px;border:1px solid #ffffff2c;border-radius:25px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(12px);box-shadow:0 25px 70px #0003;transform:rotate(-2deg)}
+    .cloud-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;color:#cfe5fa;font-size:12px}
+    .live-pill{color:#7cf0c4;background:#2bd49a20;padding:4px 10px;border-radius:20px}
+    .cloud-icon{font-size:55px;text-align:center;margin:10px 0;color:#5fe2ef;text-shadow:0 0 35px #2bc9e9}
+    .server-line{height:9px;background:#ffffff1c;border-radius:8px;margin:12px 0;overflow:hidden}
+    .server-line i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--cyan),#6b9dff)}
+    .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:23px}
+    .metric{background:#ffffff12;border-radius:12px;padding:12px;text-align:center}
+    .metric b{display:block;color:white;font-size:18px}.metric small{color:#abc5df;font-size:10px}
+    section{padding:78px 0}
+    .section-head{text-align:center;margin-bottom:38px}
+    .section-kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.5px}
+    h2{font-size:clamp(25px,3vw,34px);color:var(--navy);margin:6px 0 8px}
+    .section-head p{color:var(--muted);font-size:14px}
+    .pricing{background:#fff}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .price-card{border:1px solid var(--line);border-radius:var(--radius);padding:27px 23px;position:relative;background:white;box-shadow:0 8px 30px #0b31520a;transition:.25s}
+    .price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .price-card.featured{border:2px solid var(--blue);box-shadow:0 16px 40px #1677e81a}
+    .popular{position:absolute;top:-13px;right:22px;background:var(--blue);color:white;border-radius:20px;padding:3px 13px;font-size:11px}
+    .plan-name{font-weight:800;color:var(--navy);font-size:19px}
+    .plan-desc{font-size:12px;color:var(--muted);margin:4px 0 18px}
+    .price{font-size:30px;font-weight:900;color:var(--navy);margin-bottom:17px}
+    .price small{font-size:12px;color:var(--muted);font-weight:500}
+    .features{list-style:none;margin:18px 0 23px;font-size:13px;color:#435873}
+    .features li{padding:7px 0;border-bottom:1px dashed #edf1f6}
+    .features li:before{content:"✓";color:var(--green);font-weight:bold;margin-left:9px}
+    .price-card .btn{width:100%}.btn-light{background:#edf5ff;color:#1264bf}
+    .workflow{background:linear-gradient(180deg,#f4f8fc,#edf5fc)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;position:relative}
+    .step{background:white;border:1px solid var(--line);border-radius:18px;padding:23px 18px;text-align:center;position:relative;box-shadow:0 8px 25px #143b5b08}
+    .step-num{position:absolute;top:12px;left:14px;color:#a9bdd2;font-size:12px;font-weight:800}
+    .step-icon{width:58px;height:58px;border-radius:18px;margin:5px auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,#e2f7fb,#e7efff);font-size:27px}
+    .step h3{font-size:15px;color:var(--navy);margin-bottom:6px}
+    .step p{font-size:11px;color:var(--muted)}
+    .tech-tag{display:inline-block;margin-top:13px;background:#eef6ff;color:#2670b8;padding:3px 9px;border-radius:8px;font-size:10px;direction:ltr}
+    .deploy-section{background:white}
+    .deploy-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start}
+    .deploy-panel,.projects-panel{border:1px solid var(--line);border-radius:20px;padding:25px;background:#fff;box-shadow:0 12px 35px #0d31520a}
+    .panel-title{font-size:18px;color:var(--navy);font-weight:800;margin-bottom:5px}
+    .panel-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+    label{display:block;font-size:12px;font-weight:700;color:#3c526d;margin:13px 0 7px}
+    input,select{width:100%;border:1px solid #dce6f0;border-radius:11px;padding:12px 13px;background:#f9fbfd;color:var(--ink);outline:none}
+    input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1677e817}
+    .deploy-panel .btn{width:100%;margin-top:18px}
+    .deploy-progress{display:none;margin-top:22px}
+    .progress-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
+    .progress-track{height:8px;background:#eaf0f6;border-radius:10px;overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px;transition:width .5s}
+    .deploy-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:13px}
+    .stage{font-size:9px;text-align:center;color:#9aabba;direction:ltr}
+    .stage.done{color:var(--green);font-weight:700}
+    .stage.active{color:var(--blue);font-weight:800}
+    .projects-panel{min-height:310px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;text-align:right;font-size:12px;min-width:420px}
+    th{background:#f4f8fc;color:#6a7e96;font-weight:700}
+    th,td{padding:12px 10px;border-bottom:1px solid #edf1f5}
+    td{color:#3a506b}
+    .status{display:inline-flex;align-items:center;gap:5px;color:#13956d;background:#e9faf3;border-radius:20px;padding:3px 9px;font-size:10px;direction:ltr}
+    .status:before{content:"";width:6px;height:6px;background:#18b985;border-radius:50%}
+    .delete-btn{border:0;background:#fff0f0;color:#d34c55;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:11px}
+    .empty{text-align:center;color:#8b9db1;padding:45px 10px;font-size:13px}
+    .status-section{padding:28px 0;background:#081a35;color:white}
+    .status-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .system-title{font-weight:800;font-size:16px}
+    .system-title small{display:block;color:#9bb5d0;font-size:11px;font-weight:400}
+    .status-items{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:#d2e1f1}
+    .status-items span:before{content:"●";color:#3ce0aa;font-size:10px;margin-left:8px}
+    footer{background:#061326;color:#9db1c9;padding:27px 0;text-align:center;font-size:11px}
+    footer strong{color:#e3f4ff}
+    .toast{position:fixed;bottom:22px;left:22px;z-index:100;background:#102b50;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:76px;right:0;left:0;background:#0b2342;padding:18px 5%;flex-direction:column;align-items:stretch;gap:12px}
+      .nav-links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+      .hero-grid{grid-template-columns:1fr;padding:55px 0}.cloud-visual{min-height:270px}
+      .pricing-grid{grid-template-columns:1fr 1fr}.price-card:last-child{grid-column:1/-1}
+      .steps{grid-template-columns:1fr 1fr}.deploy-layout{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      section{padding:58px 0}.nav-inner{height:68px}.nav-links{top:68px}
+      .hero-grid{gap:15px}.hero p{font-size:14px}.cloud-card{padding:18px}
+      .pricing-grid,.steps{grid-template-columns:1fr}.price-card:last-child{grid-column:auto}
+      .status-bar{align-items:flex-start}.status-items{gap:12px}
+      .deploy-panel,.projects-panel{padding:19px}
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home"><span class="brand-mark">☁</span><span>CloudHost Yemen<small>سحابة هوست للاستضافة السحابية</small></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a><a href="#pricing">الباقات</a><a href="#workflow">كيف تعمل المنصة</a><a href="#deploy">لوحة النشر</a><a href="#about">عن المشروع</a>
+      </nav>
+      <a class="nav-cta" href="#deploy">ابدأ النشر</a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> استضافة سحابية — أسرع وأسهل</div>
+          <h1>انطلق بموقعك إلى السحابة مع <span class="gradient-text">CloudHost Yemen</span></h1>
+          <p>منصة حديثة لاستضافة المواقع الثابتة ونشرها تلقائياً. اربط مستودع GitHub، ودع خط أنابيب CI/CD يتولى البناء والنشر، مع توزيع CDN عالمي وشهادة SSL لحماية اتصال زوارك.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#deploy">ابدأ النشر الآن ←</a><a class="btn btn-outline" href="#pricing">استعرض الباقات</a></div>
+          <div class="hero-points"><span>نشر تلقائي</span><span>SSL مجاني</span><span>توزيع CDN</span></div>
+        </div>
+        <div class="cloud-visual" aria-label="تصور لوحة الاستضافة السحابية">
+          <div class="cloud-card">
+            <div class="cloud-top"><span>لوحة البنية السحابية</span><span class="live-pill">● LIVE</span></div>
+            <div class="cloud-icon">☁</div>
+            <div style="text-align:center;color:#e7f5ff;font-weight:700">Your website, everywhere</div>
+            <div class="server-line"><i style="width:88%"></i></div><div class="server-line"><i style="width:65%"></i></div>
+            <div class="metric-row"><div class="metric"><b>99.9%</b><small>Uptime</small></div><div class="metric"><b>SSL</b><small>Secure</small></div><div class="metric"><b>CDN</b><small>Global</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">خطط مرنة تناسب احتياجك</span><h2>اختر الباقة المناسبة لمشروعك</h2><p>ابدأ مجاناً، ثم وسّع مواردك عندما ينمو موقعك.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><div class="plan-name">Free</div><div class="plan-desc">للتجربة والمشاريع الشخصية</div><div class="price">$0 <small>/ شهرياً</small></div><ul class="features"><li>مساحة تخزين 1 GB</li><li>سعة نقل 10 GB / شهر</li><li>نشر تلقائي CI/CD</li><li>شهادة SSL مجانية</li><li>نطاق فرعي للمنصة</li></ul><a class="btn btn-light" href="#deploy" data-plan="Free">ابدأ مجاناً</a></article>
+          <article class="price-card featured"><span class="popular">الأكثر اختياراً</span><div class="plan-name">Pro</div><div class="plan-desc">للمطورين والمواقع المتنامية</div><div class="price">$9 <small>/ شهرياً</small></div><ul class="features"><li>مساحة تخزين 20 GB</li><li>سعة نقل 200 GB / شهر</li><li>نشر تلقائي CI/CD متقدم</li><li>شهادة SSL وتجديد تلقائي</li><li>توزيع CDN وأولوية دعم</li></ul><a class="btn btn-primary" href="#deploy" data-plan="Pro">اختر Pro</a></article>
+          <article class="price-card"><div class="plan-name">Enterprise</div><div class="plan-desc">للشركات والفرق الكبيرة</div><div class="price">مخصص <small>/ حسب الاستخدام</small></div><ul class="features"><li>مساحة تخزين مرنة</li><li>سعة نقل عالية وقابلة للتوسع</li><li>CI/CD وتكامل فرق العمل</li><li>SSL وإعدادات أمان متقدمة</li><li>دعم مخصص واتفاقية SLA</li></ul><a class="btn btn-light" href="#deploy" data-plan="Enterprise">تواصل وابدأ</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">من الكود إلى الإنترنت</span><h2>كيف تعمل المنصة؟</h2><p>أربع مراحل توضح رحلة نشر الموقع ضمن بيئة الاستضافة السحابية.</p></div>
+        <div class="steps">
+          <article class="step"><span class="step-num">01</span><div class="step-icon">⌘</div><h3>رفع الكود</h3><p>يحفظ المطور ملفات الموقع ويدفع التحديثات إلى مستودع المشروع.</p><span class="tech-tag">GitHub Source Control</span></article>
+          <article class="step"><span class="step-num">02</span><div class="step-icon">⚙</div><h3>البناء والنشر</h3><p>يبدأ خط CI/CD تلقائياً بفحص الملفات وتجهيز نسخة قابلة للنشر.</p><span class="tech-tag">CI/CD Pipeline</span></article>
+          <article class="step"><span class="step-num">03</span><div class="step-icon">🌐</div><h3>التوزيع العالمي</h3><p>توزّع ملفات الموقع عبر نقاط CDN لتقليل زمن الوصول للزوار.</p><span class="tech-tag">Edge CDN</span></article>
+          <article class="step"><span class="step-num">04</span><div class="step-icon">🔒</div><h3>التشفير والأمان</h3><p>يُقدّم الموقع عبر HTTPS مع شهادة SSL لحماية البيانات أثناء النقل.</p><span class="tech-tag">HTTPS / SSL</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="deploy-section" id="deploy">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">جرّب بنفسك</span><h2>محاكاة النشر السحابي</h2><p>هذه محاكاة تعليمية لخطوات النشر وليست اتصالاً فعلياً بخوادم GitHub أو Netlify.</p></div>
+        <div class="deploy-layout">
+          <div class="deploy-panel">
+            <div class="panel-title">🚀 نشر مشروع جديد</div><div class="panel-sub">أدخل بيانات المشروع لبدء محاكاة عملية النشر.</div>
+            <form id="deployForm">
+              <label for="projectName">اسم المشروع</label><input id="projectName" type="text" placeholder="مثال: my-awesome-website" maxlength="35" required />
+              <label for="planSelect">اختر باقة الاستضافة</label><select id="planSelect"><option>Free</option><option>Pro</option><option>Enterprise</option></select>
+              <button class="btn btn-primary" id="deployBtn" type="submit">نشر الآن ⟵</button>
+            </form>
+            <div class="deploy-progress" id="progressBox">
+              <div class="progress-head"><strong id="progressLabel">جاري تجهيز المشروع...</strong><span id="progressPercent">0%</span></div>
+              <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+              <div class="deploy-stages"><span class="stage">Uploading</span><span class="stage">Building</span><span class="stage">Deploying CDN</span><span class="stage">Live</span></div>
+            </div>
+          </div>
+          <div class="projects-panel">
+            <div class="panel-title">📁 المشاريع المنشورة</div><div class="panel-sub">المشاريع التي تم نشرها في هذه الجلسة التجريبية.</div>
+            <div class="table-wrap"><table><thead><tr><th>اسم المشروع</th><th>الباقة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="projectsBody"><tr><td colspan="4"><div class="empty">لا توجد مشاريع منشورة بعد.<br>ابدأ بنشر مشروعك الأول.</div></td></tr></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-section" id="about">
+      <div class="container status-bar">
+        <div class="system-title">حالة النظام <small>مراقبة الخدمات الأساسية للمنصة</small></div>
+        <div class="status-items"><span>جميع الخدمات تعمل — LIVE</span><span>بروتوكول SSL مفعّل</span><span>شبكة CDN متاحة</span></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><strong>CloudHost Yemen — سحابة هوست</strong><br>مشروع عمل تطبيقي لمادة الحوسبة السحابية (Cloud Computing).<br>© 2026 جميع الحقوق محفوظة لأغراض المشروع التعليمي.</div></footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    document.querySelectorAll('[data-plan]').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('planSelect').value = link.dataset.plan);
+    });
+
+    const form = document.getElementById('deployForm');
+    const nameInput = document.getElementById('projectName');
+    const planSelect = document.getElementById('planSelect');
+    const progressBox = document.getElementById('progressBox');
+    const progressFill = document.getElementById('progressFill');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressPercent = document.getElementById('progressPercent');
+    const stages = [...document.querySelectorAll('.stage')];
+    const projectsBody = document.getElementById('projectsBody');
+    const deployBtn = document.getElementById('deployBtn');
+    const toast = document.getElementById('toast');
+    let projects = [];
+
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    function renderProjects() {
+      if (!projects.length) {
+        projectsBody.innerHTML = '<tr><td colspan="4"><div class="empty">لا توجد مشاريع منشورة بعد.<br>ابدأ بنشر مشروعك الأول.</div></td></tr>';
+        return;
+      }
+      projectsBody.innerHTML = projects.map((project, index) => `
+        <tr><td><strong>${escapeHTML(project.name)}</strong></td><td>${project.plan}</td>
+        <td><span class="status">Active</span></td>
+        <td><button class="delete-btn" data-delete="${index}">حذف</button></td></tr>`).join('');
+    }
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+    }
+    projectsBody.addEventListener('click', event => {
+      const button = event.target.closest('[data-delete]');
+      if (!button) return;
+      projects.splice(Number(button.dataset.delete), 1);
+      renderProjects();
+      notify('تم حذف المشروع من القائمة التجريبية.');
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) { nameInput.focus(); return; }
+      if (projects.some(project => project.name.toLowerCase() === name.toLowerCase())) {
+        notify('هذا المشروع موجود بالفعل في القائمة.');
+        return;
+      }
+      deployBtn.disabled = true;
+      deployBtn.textContent = 'جارٍ النشر...';
+      progressBox.style.display = 'block';
+      progressFill.style.width = '0%';
+      progressPercent.textContent = '0%';
+      stages.forEach(stage => stage.className = 'stage');
+      const labels = ['Uploading — رفع الملفات', 'Building — بناء المشروع', 'Deploying to CDN — التوزيع', 'Live — الموقع متاح'];
+      let step = 0;
+      progressLabel.textContent = labels[0];
+      const timer = setInterval(() => {
+        step++;
+        const percent = step * 25;
+        progressFill.style.width = percent + '%';
+        progressPercent.textContent = percent + '%';
+        stages.forEach((stage, index) => {
+          stage.className = index < step ? 'stage done' : index === step ? 'stage active' : 'stage';
+        });
+        if (step < 4) {
+          progressLabel.textContent = labels[Math.min(step, 3)];
+        } else {
+          clearInterval(timer);
+          progressLabel.textContent = 'تم النشر بنجاح — المشروع Live';
+          projects.unshift({name, plan: planSelect.value});
+          renderProjects();
+          deployBtn.disabled = false;
+          deployBtn.textContent = 'نشر مشروع آخر ⟵';
+          nameInput.value = '';
+          notify('تم نشر المشروع بنجاح في المحاكاة!');
+        }
+      }, 700);
+    });
+  </script>
+</body>
+</html>
